@@ -1,8 +1,8 @@
-const DEBUG = true;
+const DEBUG = false;
 const PAGE_CONFIGS = {
-    content: { count: 1791, prefix: "" },
-    header: { count: 115, prefix: "A" },
-    footer: { count: 26, prefix: "C" },
+    content: { count: 8105, prefix: "" },
+    header: { count: 0, prefix: "A" },
+    footer: { count: 0, prefix: "C" },
 };
 
 const FILE_MAPPING = {
@@ -14,7 +14,6 @@ const FILE_MAPPING = {
 
 let currentImageIndex = "0001";
 const dictData = {};
-
 
 // 拼音小写：āáǎàōóǒòēéěèīíǐìūúǔùüǖǘǚǜêê̄ếê̌ềm̄ḿm̀ńňǹẑĉŝŋ
 // 拼音大写：ĀÁǍÀŌÓǑÒĒÉĚÈĪÍǏÌŪÚǓÙÜǕǗǙǛÊÊ̄ẾÊ̌ỀM̄ḾM̀ŃŇǸẐĈŜŊ
@@ -472,9 +471,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchBtn = document.getElementById("searchBtn");
     const container = document.querySelector(".result-container");
 
-    const tipToggle = document.getElementById("tipToggle");
-    const pinyinPopup = document.getElementById("pinyinPopup");
-    const closePopup = document.getElementById("closePopup");
+    // const tipToggle = document.getElementById("tipToggle");
+    // const pinyinPopup = document.getElementById("pinyinPopup");
+    // const closePopup = document.getElementById("closePopup");
 
     function showButtons() {
         prevBtn.style.display = "block";
@@ -486,21 +485,26 @@ document.addEventListener("DOMContentLoaded", function () {
         nextBtn.style.display = "none";
     }
 
-    // 显示弹窗
-    tipToggle.addEventListener("click", function () {
-        pinyinPopup.style.display = "flex";
-    });
+    // // 显示弹窗
+    // tipToggle.addEventListener("click", function () {
+    //     pinyinPopup.style.display = "flex";
+    // });
 
-    // 关闭弹窗
-    closePopup.addEventListener("click", function () {
-        pinyinPopup.style.display = "none";
-    });
+    // // 关闭弹窗
+    // closePopup.addEventListener("click", function () {
+    //     pinyinPopup.style.display = "none";
+    // });
 
-    // 点击弹窗外部关闭
-    pinyinPopup.addEventListener("click", function (e) {
-        if (e.target === pinyinPopup) {
-            pinyinPopup.style.display = "none";
-        }
+    // // 点击弹窗外部关闭
+    // pinyinPopup.addEventListener("click", function (e) {
+    //     if (e.target === pinyinPopup) {
+    //         pinyinPopup.style.display = "none";
+    //     }
+    // });
+    const randomToggle = document.getElementById("randomToggle");
+    randomToggle.addEventListener("click", function () {
+        currentImageIndex = randomIndex();
+        showImage();
     });
 
     // 鼠标点击翻页
